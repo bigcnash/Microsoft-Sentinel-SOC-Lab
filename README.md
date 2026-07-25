@@ -1,8 +1,23 @@
 <p align="center">
   <img src="screenshots/banner.png" width="100%">
 </p>
+<p align="center">
 
+![Microsoft Sentinel](https://img.shields.io/badge/Microsoft%20Sentinel-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Microsoft Azure](https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![KQL](https://img.shields.io/badge/KQL-005571?style=for-the-badge)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![SIEM](https://img.shields.io/badge/SIEM-FF6F00?style=for-the-badge)
+![Threat Hunting](https://img.shields.io/badge/Threat%20Hunting-8A2BE2?style=for-the-badge)
 
+</p>
+## Project Summary
+
+- Built a Microsoft Sentinel SIEM lab in Azure
+- Investigated Windows Event ID 4625 failed logons
+- Used Kusto Query Language (KQL) to analyze authentication events
+- Identified suspicious source IP addresses
+- Practiced SOC analyst investigation workflows
 # Microsoft Sentinel SOC Lab
 
 ## Project Overview
