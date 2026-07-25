@@ -5,7 +5,7 @@
 This project demonstrates how Microsoft Sentinel can be used as a Security Information and Event Management (SIEM) platform to detect and investigate Windows authentication failures.
 
 Using Azure Virtual Machines and Microsoft Sentinel, I collected Windows Security Event Logs, analyzed failed logon attempts (Event ID 4625), identified suspicious IP addresses, and investigated authentication activity using Kusto Query Language (KQL).
-![Microsoft Sentinel Overview](screenshots/01-Microsoft-Sentinel-Overview.png)
+![Microsoft Sentinel Overview](screenshots/01-microsoft-sentinel-overview.png)
 ---
 
 ## Lab Environment
@@ -27,7 +27,7 @@ Using Azure Virtual Machines and Microsoft Sentinel, I collected Windows Securit
 - Reviewed authentication failures
 - Examined usernames, computers, failure reasons, and logon types
 
-![Event ID 4625 Failed Logons](screenshots/03-eventid-4625-failed-logons.png)
+![Failed Logons Event ID 4625](screenshots/03-eventID-4625-failed-logons.png)
 
 ---
 
@@ -37,7 +37,7 @@ Using Azure Virtual Machines and Microsoft Sentinel, I collected Windows Securit
 - Identified suspicious external IP addresses
 - Prioritized the highest-volume attack source
 
-![Failed Logons by IP Address](screenshots/05-failed-logons-by-ip.png)
+![Failed Logons by IP](screenshots/05-Failed-Logons-by-IP.png)
 
 ---
 
