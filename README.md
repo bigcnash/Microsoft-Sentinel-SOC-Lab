@@ -54,7 +54,7 @@ Collected:
 - Source IP Address
 - Timestamp
 
-![Suspicious IP Investigation](screenshots/04-suspicious-ip-investigation.png)
+![Suspicious IP Investigation](screenshots/04-suspicious-IP-investigation.png)
 
 ---
 
