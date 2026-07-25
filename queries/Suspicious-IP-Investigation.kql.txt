@@ -1,0 +1,10 @@
+SecurityEvent
+| where EventID == 4625
+| where IpAddress == "203.124.40.82"
+| project TimeGenerated,
+          Account,
+          Computer,
+          FailureReason,
+          LogonType,
+          IpAddress
+| sort by TimeGenerated desc
