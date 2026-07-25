@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="screenshots/banner.png" width="100%">
+</p>
+
+
 # Microsoft Sentinel SOC Lab
 
 ## Project Overview
