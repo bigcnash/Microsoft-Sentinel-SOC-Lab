@@ -1,94 +1,76 @@
 <p align="center">
   <img src="screenshots/banner.png" width="100%">
 </p>
-<p align="center">
 
-![Microsoft Sentinel](https://img.shields.io/badge/Microsoft%20Sentinel-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Microsoft Azure](https://img.shields.io/badge/Microsoft%20Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![KQL](https://img.shields.io/badge/KQL-005571?style=for-the-badge)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![SIEM](https://img.shields.io/badge/SIEM-FF6F00?style=for-the-badge)
-![Threat Hunting](https://img.shields.io/badge/Threat%20Hunting-8A2BE2?style=for-the-badge)
+# Microsoft Sentinel SOC Incident Response Lab
 
-</p>
 ## Project Summary
 
-- Built a Microsoft Sentinel SIEM lab in Azure
-- Investigated Windows Event ID 4625 failed logons
-- Used Kusto Query Language (KQL) to analyze authentication events
-- Identified suspicious source IP addresses
-- Practiced SOC analyst investigation workflows
-# Microsoft Sentinel SOC Lab
+This project simulates the end-to-end workflow of a Tier 1 SOC Analyst investigating a suspected brute-force attack.
 
-## Project Overview
+Microsoft Sentinel was used as the SIEM to detect repeated Windows Event ID 4625 failed authentication attempts. KQL and Advanced Hunting were then used to investigate the activity, identify the affected account and source IP address, analyze the attack pattern, and collect supporting evidence.
 
-This project demonstrates how Microsoft Sentinel can be used as a Security Information and Event Management (SIEM) platform to detect and investigate Windows authentication failures.
+The investigation followed a structured SOC triage methodology:
 
-Using Azure Virtual Machines and Microsoft Sentinel, I collected Windows Security Event Logs, analyzed failed logon attempts (Event ID 4625), identified suspicious IP addresses, and investigated authentication activity using Kusto Query Language (KQL).
-![Microsoft Sentinel Overview](screenshots/01-microsoft-sentinel-overview.png)
----
+**Alert → Triage → Who → What → When → Where → How → Evidence → Verdict → Recommended Action**
 
-## Lab Environment
+The incident was then documented and managed in **TheHive**, where investigation tasks were completed, evidence was recorded, a True Positive verdict was established, remediation actions were recommended, and the case was closed.
 
+## Technologies Used
+
+- Microsoft Azure
 - Microsoft Sentinel
-- Azure Virtual Machine (Windows)
-- Log Analytics Workspace
+- Microsoft Defender
+- Log Analytics
+- Kusto Query Language (KQL)
 - Windows Security Event Logs
-- Kusto Query Language (KQL)
+- Windows Event ID 4625
+- TheHive
+- Linux
+- VirtualBox
+- Incident Response / Case Management
 
----
+## Scenario
 
-## Investigations Performed
+A Microsoft Sentinel analytics rule detected repeated failed authentication attempts against a Windows system. The alert indicated potential brute-force activity and generated a security incident requiring analyst investigation.
 
-### 1. Failed Logon Events (Event ID 4625)
+As the SOC analyst, the objective was to determine:
 
-- Queried Windows Security Event Logs
-- Filtered Event ID 4625
-- Reviewed authentication failures
-- Examined usernames, computers, failure reasons, and logon types
+- **Who** was targeted?
+- **What** security event occurred?
+- **When** did the activity occur?
+- **Where** did the activity originate?
+- **How** was the attack performed?
 
-![Failed Logons Event ID 4625](screenshots/03-eventID-4625-failed-logons.png)
+- ## SOC Investigation & Triage
 
----
+### 1. Alert Detection
 
-### 2. Failed Logons by IP Address
+Microsoft Sentinel generated an incident after detecting repeated Windows authentication failures on the monitored endpoint.
 
-- Counted failed logons by source IP
-- Identified suspicious external IP addresses
-- Prioritized the highest-volume attack source
+The incident was classified as **Medium severity** and required investigation to determine whether the activity represented legitimate user error or a potential brute-force attack.
 
-![Failed Logons by IP](screenshots/05-Failed-Logons-by-IP.png)
+### 2. Initial Incident Review
 
----
+The Sentinel incident was opened and reviewed to establish the initial scope of the activity. The alert provided the starting point for the investigation and confirmed repeated failed logon activity associated with the monitored Windows system.
 
-### 3. Suspicious IP Investigation
+### Sentinel Incident Detection
 
-Investigated the IP address responsible for the highest number of failed authentication attempts.
+Microsoft Sentinel generated the **Repeated Failed Logon Attempts – SOC-VM01** incident after detecting suspicious authentication activity.
 
-Collected:
+![Microsoft Sentinel Incident Detection](screenshots/01-sentinel-incident-list.png)
 
-- Username
-- Computer Name
-- Failure Reason
-- Logon Type
-- Source IP Address
-- Timestamp
+### 3. Evidence Collection
 
-![Suspicious IP Investigation](screenshots/04-suspicious-IP-investigation.png)
+The alert evidence identified:
 
----
+- **Account:** Administrator
+- **Computer:** SOC-VM01
+- **Windows Event ID:** 4625
+- **Failed Attempts:** 21
+- **Source IP:** 91.109.113.43
 
-## Skills Demonstrated
-
-- Microsoft Sentinel
-- Azure Virtual Machines
-- Windows Event Logs
-- Kusto Query Language (KQL)
-- Log Analysis
-- Threat Hunting
-- Security Investigation
-
-## Conclusion
-
-This project demonstrates how Microsoft Sentinel and Kusto Query Language (KQL) can be used to investigate Windows authentication events, identify suspicious IP addresses, and perform SOC analyst workflows. It showcases hands-on experience with Microsoft Azure, SIEM operations, log analysis, threat hunting, and security investigations.
-
+Windows Event ID 4625 represents a failed account logon and was used as the primary authentication event for the investigation.
+- **What evidence** supports the findings?
+- **What is the analyst verdict?**
+- **What remediation actions should be recommended?**
